@@ -28,27 +28,27 @@ $statusAtual = $status ?? '';
             Novo Registro
         </a>
     </div>
-   <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
-    <div class="flex items-center gap-2">
-        <label for="filterRole" class="text-sm font-medium text-slate-700">Tipo</label>
-        <select id="filterRole" name="tipo" onchange="this.form.submit()"
-            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
-            <option value="" <?= $tipoAtual === '' ? 'selected' : '' ?>>Todos os tipos</option>
-            <option value="pessoa_fisica" <?= $tipoAtual === 'pessoa_fisica' ? 'selected' : '' ?>>Pessoa Física</option>
-            <option value="pessoa_juridica" <?= $tipoAtual === 'pessoa_juridica' ? 'selected' : '' ?>>Pessoa Jurídica</option>
-        </select>
-    </div>
+    <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+            <label for="filterRole" class="text-sm font-medium text-slate-700">Tipo</label>
+            <select id="filterRole" name="tipo" onchange="this.form.submit()"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
+                <option value="" <?= $tipoAtual === '' ? 'selected' : '' ?>>Todos os tipos</option>
+                <option value="pessoa_fisica" <?= $tipoAtual === 'pessoa_fisica' ? 'selected' : '' ?>>Pessoa Física</option>
+                <option value="pessoa_juridica" <?= $tipoAtual === 'pessoa_juridica' ? 'selected' : '' ?>>Pessoa Jurídica</option>
+            </select>
+        </div>
 
-    <div class="flex items-center gap-2">
-        <label for="filterStatus" class="text-sm font-medium text-slate-700">Status</label>
-        <select id="filterStatus" name="status" onchange="this.form.submit()"
-            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
-            <option value="" <?= $statusAtual === '' ? 'selected' : '' ?>>Todos os status</option>
-            <option value="1" <?= $statusAtual === '1' ? 'selected' : '' ?>>Ativo</option>
-            <option value="0" <?= $statusAtual === '0' ? 'selected' : '' ?>>Inativo</option>
-        </select>
-    </div>
-</form>
+        <div class="flex items-center gap-2">
+            <label for="filterStatus" class="text-sm font-medium text-slate-700">Status</label>
+            <select id="filterStatus" name="status" onchange="this.form.submit()"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
+                <option value="" <?= $statusAtual === '' ? 'selected' : '' ?>>Todos os status</option>
+                <option value="1" <?= $statusAtual === '1' ? 'selected' : '' ?>>Ativo</option>
+                <option value="0" <?= $statusAtual === '0' ? 'selected' : '' ?>>Inativo</option>
+            </select>
+        </div>
+    </form>
     <?php if (empty($itens)) : ?>
         <div class="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
             <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
@@ -58,21 +58,26 @@ $statusAtual = $status ?? '';
             <p class="mt-1 text-sm text-slate-600">Clique em "Novo Registro" para começar.</p>
         </div>
     <?php else : ?>
-        <div class="rounded-2xl border border-slate-200 bg-white">
+        <div class="rounded-2xl border border-slate-200 bg-white overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
                     <tr class="border-b border-slate-200">
                         <th class="px-5 py-3 text-left font-semibold text-slate-700">Nome</th>
                         <th class="px-5 py-3 text-left font-semibold text-slate-700">Tipo</th>
+                        <th class="px-5 py-3 text-left font-semibold text-slate-700">CPF / CNPJ</th>
+                        <th class="px-5 py-3 text-left font-semibold text-slate-700">Telefone</th>
                         <th class="px-5 py-3 text-left font-semibold text-slate-700">Status</th>
                         <th class="px-5 py-3 text-right font-semibold text-slate-700">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                     <?php foreach ($itens as $item) : ?>
+                        <?php $tipoChave = $item->getTipo() ?? ''; ?>
                         <tr>
                             <td class="px-5 py-3 font-medium text-slate-900"><?= htmlspecialchars($item->getNome()) ?></td>
-                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars($item->getTipo() ?? '—') ?></td>
+                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars($tiposMap[$tipoChave] ?? ($tipoChave !== '' ? $tipoChave : '—')) ?></td>
+                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars(formatarDocumento($item->getCpfCnpj())) ?></td>
+                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars(formatarTelefone($item->getTelefone())) ?></td>
                             <td class="px-5 py-3">
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
                                 <?= $item->getStatus() ? 'bg-green-100 text-green-700' : 'bg-rose-100 text-rose-700' ?>">

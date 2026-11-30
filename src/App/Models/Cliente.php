@@ -41,12 +41,12 @@ class Cliente
         $this->version = $version;
     }
 
-    public static function fromArray(array $data): self
+   public static function fromArray(array $data): self
     {
         return new self(
             nome: $data['nome'],
             tipo: $data['tipo'] ?? null,
-            cpfCnpj: $data['cpfCnpj'] ?? null,
+            cpfCnpj: $data['cpf_cnpj'] ?? $data['cpfCnpj'] ?? null,
             telefone: $data['telefone'] ?? null,
             status: $data['status'] ?? null,
             created_at: $data['created_at'] ?? null,
@@ -55,7 +55,6 @@ class Cliente
             version: isset($data['version']) ? (int) $data['version'] : 1,
         );
     }
-
     public function getId(): string
     {
         return $this->id;

@@ -32,6 +32,9 @@ class ClienteRequest extends Request
 
             'status.required' => 'O campo status é obrigatório.',
             'status.in'       => 'O campo status deve ser "ativo" ou "inativo".',
+
+            'cpf_cnpj.max' => 'O CPF/CNPJ deve ter no máximo 18 caracteres.',
+            'telefone.max' => 'O telefone deve ter no máximo 15 caracteres.',
         ];
     }
 }

@@ -92,8 +92,8 @@ class ClienteRepository implements IClienteRepository
         $itens[] = new Cliente(
             nome: $row['nome'],
             tipo: $row['tipo'],
-            cpfCnpj: $row['cpf_cnpj'],
-            telefone: $row['telefone'],
+            cpfCnpj: $row['cpf_cnpj'] ?? null,
+            telefone: $row['telefone'] ?? null,
             status: (bool) $row['status'],
             created_at: null,
             updated_at: null,
