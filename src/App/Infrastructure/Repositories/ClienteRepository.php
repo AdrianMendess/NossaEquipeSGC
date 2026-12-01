@@ -22,7 +22,7 @@ class ClienteRepository implements IClienteRepository
 
     public function create(Cliente $cliente): Cliente
     {
-        $sql = 'INSERT INTO tb_cliente (id, nome, tipo, cpf_cnpj, telefone status, created_at, updated_at)
+        $sql = 'INSERT INTO tb_cliente (id, nome, tipo, cpf_cnpj, telefone, status, created_at, updated_at)
                 VALUES (:id, :nome, :tipo, :cpf_cnpj, :telefone, :status, :created_at, :updated_at)';
         $stmt = $this->conn->prepare($sql);
         $stmt->bindValue(':id',         $cliente->getId(), PDO::PARAM_STR);
@@ -30,7 +30,7 @@ class ClienteRepository implements IClienteRepository
         $stmt->bindValue(':tipo',       $cliente->getTipo());
         $stmt->bindValue(':cpf_cnpj',   $cliente->getCpfCnpj());
         $stmt->bindValue(':telefone',   $cliente->getTelefone());
-        $stmt->bindValue(':status',     $cliente->getStatus(), PDO::PARAM_BOOL);
+        $stmt->bindValue(':status',     $cliente->getStatus(),PDO::PARAM_BOOL);
         $stmt->bindValue(':created_at', $cliente->getCreatedAt());
         $stmt->bindValue(':updated_at', $cliente->getUpdatedAt());
         $stmt->execute();

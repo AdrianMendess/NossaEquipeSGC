@@ -107,9 +107,10 @@ class ClienteController extends SharedController
             Toast::success('Registro criado com sucesso!');
             Url::redirect('/cliente');
         } catch (ClienteException $e) {
+            $_SESSION['old_input'] = $_POST;
             Toast::error($e->getMessage());
             Logger::error($e->getMessage());
-            Url::redirect('/cliente');
+            Url::redirect('/cliente/criar');
         }
     }
 

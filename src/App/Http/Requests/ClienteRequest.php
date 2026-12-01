@@ -15,8 +15,10 @@ class ClienteRequest extends Request
             'id'        => ['nullable', 'string'],
             'nome'      => ['required', 'string', 'min:3', 'max:150'],
             'tipo'      => ['nullable', 'string', 'max:500'],
-            'cpf_cnpj'  => ['nullable', 'string', 'max:18'], 
-            'telefone'  => ['nullable', 'string', 'max:15'], 
+            'cpf_cnpj'  => ['nullable', 'string', 'max:18',
+            'regex:/^(\d{3}\.?\d{3}\.?\d{3}-?\d{2}|\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2})$/',], 
+            'telefone'  => ['nullable', 'string', 'max:15',
+            'regex:/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/',], 
             'version'   => ['nullable', 'integer'],
             'status'    => ['nullable', 'integer', 'in:0,1'],        ];
     }
