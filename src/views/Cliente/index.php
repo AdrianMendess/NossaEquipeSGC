@@ -29,6 +29,17 @@ $statusAtual = $status ?? '';
         </a>
     </div>
     <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
+        <div>
+    <label for="busca" class="block text-sm font-medium text-slate-700 mb-1">Buscar</label>
+    <input
+        type="text"
+        id="busca"
+        name="busca"
+        value="<?= htmlspecialchars($busca ?? '', ENT_QUOTES, 'UTF-8') ?>"
+        placeholder="Nome ou CPF/CNPJ..."
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500"
+    >
+</div>
         <div class="flex items-center gap-2">
             <label for="filterRole" class="text-sm font-medium text-slate-700">Tipo</label>
             <select id="filterRole" name="tipo" onchange="this.form.submit()"

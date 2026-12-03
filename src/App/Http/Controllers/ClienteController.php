@@ -27,13 +27,15 @@ class ClienteController extends SharedController
     try {
         $tipo = (string) filter_input(INPUT_GET, 'tipo');
         $status = (string) filter_input(INPUT_GET, 'status');
+        $busca  = trim((string) filter_input(INPUT_GET, 'busca'));
 
-        $itens = $this->clienteService->getAll($tipo, $status);
+        $itens = $this->clienteService->getAll($tipo, $status, $busca);
 
         $content = View::render('Cliente/index', [
             'itens'      => $itens,
             'tipo'       => $tipo,
             'status'     => $status,
+            'busca'      => $busca,
             'urlIndex'   => Url::path('/cliente'),
             'voltarUrl'  => Url::path('/home'),
             'urlCriar'   => Url::path('/cliente/criar'),

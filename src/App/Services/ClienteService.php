@@ -80,9 +80,9 @@ class ClienteService implements IClienteService
         return Transaction::run(fn () => $this->repository->delete($id));
     }
 
-    public function getAll(?string $tipo = null, ?string $status = null): array
+    public function getAll(?string $tipo = null, ?string $status = null, ?string $busca = null): array
 {
-    return $this->repository->getAll($tipo, $status);
+    return $this->repository->getAll($tipo, $status, $busca);
 }
 
     public function getById(string $id): Cliente

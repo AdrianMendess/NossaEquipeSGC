@@ -97,3 +97,5 @@ CREATE TABLE `tb_cliente` (
 ALTER TABLE tb_cliente
 ADD COLUMN cpf_cnpj VARCHAR(18) NULL AFTER tipo,
 ADD COLUMN telefone VARCHAR(14) NULL AFTER cpf_cnpj;
+
+ALTER TABLE tb_cliente ADD FULLTEXT INDEX ft_cliente_busca (nome, cpf_cnpj);

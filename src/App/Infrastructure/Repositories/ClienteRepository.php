@@ -62,11 +62,12 @@ class ClienteRepository implements IClienteRepository
         return $cliente;
     }
 
-    public function getAll(?string $tipo = null, ?string $status = null): array
+    public function getAll(?string $tipo = null, ?string $status = null, ?string $busca = null): array
 {
     $sql = 'SELECT id, nome, tipo, cpf_cnpj, telefone, status, version FROM tb_cliente';
     $conditions = [];
     $params = [];
+    $orderBy = ' ORDER BY id DESC';
 
     if ($tipo === 'pessoa_fisica' || $tipo === 'pessoa_juridica') {
         $conditions[] = 'tipo = :tipo';
@@ -76,6 +77,25 @@ class ClienteRepository implements IClienteRepository
     if ($status === '0' || $status === '1'){
     $conditions[] = 'status = :status';
     $params[':status'] = (int) $status;
+    }
+
+    $busca = trim((string) $busca);
+    if($busca !== '') {
+        $apenasDigitos = preg_replace('/\D/', '', $busca);
+        $termoFullText = $this->prepararTermoFullText($busca);
+
+        if($apenasDigitos !== null && $apenasDigitos !== '' && $apenasDigitos === preg_replace('/[\.\-\/\s]', '', $busca)) {
+            $conditions[] = 'cpf_cnpj LIKE :busca_doc';
+            $params[':busca_doc'] = '%' . $apenasDigitos . '%';
+        } elseif ($termoFullText !== '') {
+            $conditions[] = 'MATCH(nome, cpf_cnpj) AGAINST(:busca_ft IN BOOLEAN MODE)';
+            $params[':busca_ft'] = $termoFullText;
+            $orderBy = ' OEDER BY MATCH(nome,cpf_cnpj) AGAINST(:busca_order IN BOOLEAN MODE) DESC, id DESC'; 
+            $params[':busca_order'] = $termoFullText;
+        } else {
+            $conditions[] = 'nome LIKE :busca_nome';
+            $params['busca_nome'] = '%' . $busca . '%';
+        }
     }
 
     if (!empty($conditions)) {
@@ -105,7 +125,22 @@ class ClienteRepository implements IClienteRepository
     return $itens;
 }
 
-    public function getById(string $id): ?Cliente
+    private function prepararTermoFullText(string $busca): string
+    {
+        $limpo = preg_replace('/[+\-@<>()~*"]+/', ' ', $busca);
+        $palavras = preg_split('/\s+/', trim((string) $limpo)) ?: [];
+
+        $termos = [];
+        foreach ($palavras as $palavra) {
+            if (mb_strlen($palavra) >= 3) {
+                $termos[] = '+' . $palavra . '*';
+            }
+        }
+
+        return implode(' ', $termos);
+    }
+
+      public function getById(string $id): ?Cliente
     {
         $sql = 'SELECT * FROM tb_cliente WHERE id = :id';
         $stmt = $this->conn->prepare($sql);
