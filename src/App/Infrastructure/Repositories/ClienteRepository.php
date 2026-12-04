@@ -64,8 +64,7 @@ class ClienteRepository implements IClienteRepository
 
     public function getAll(?string $tipo = null, ?string $status = null, ?string $busca = null): array
 {
-    $sql = 'SELECT id, nome, tipo, cpf_cnpj, telefone, status, version FROM tb_cliente';
-    $conditions = [];
+    $select = 'SELECT id, nome, tipo, cpf_cnpj, telefone, status, version';    $conditions = [];
     $params = [];
     $orderBy = ' ORDER BY id DESC';
 
@@ -82,27 +81,31 @@ class ClienteRepository implements IClienteRepository
     $busca = trim((string) $busca);
     if($busca !== '') {
         $apenasDigitos = preg_replace('/\D/', '', $busca);
+        $apenasSimbolosDoc = preg_replace('/[\.\-\/\s]/', '', $busca);
         $termoFullText = $this->prepararTermoFullText($busca);
 
-        if($apenasDigitos !== null && $apenasDigitos !== '' && $apenasDigitos === preg_replace('/[\.\-\/\s]', '', $busca)) {
+        if($apenasDigitos !== null && $apenasDigitos !== '' && $apenasDigitos === $apenasSimbolosDoc) {
             $conditions[] = 'cpf_cnpj LIKE :busca_doc';
             $params[':busca_doc'] = '%' . $apenasDigitos . '%';
         } elseif ($termoFullText !== '') {
-            $conditions[] = 'MATCH(nome, cpf_cnpj) AGAINST(:busca_ft IN BOOLEAN MODE)';
-            $params[':busca_ft'] = $termoFullText;
-            $orderBy = ' OEDER BY MATCH(nome,cpf_cnpj) AGAINST(:busca_order IN BOOLEAN MODE) DESC, id DESC'; 
-            $params[':busca_order'] = $termoFullText;
+                $select .= ', MATCH(nome, cpf_cnpj) AGAINST(:busca_ft IN BOOLEAN MODE) AS relevancia';
+                $conditions[] = 'MATCH(nome, cpf_cnpj) AGAINST(:busca_ft_where IN BOOLEAN MODE)';
+                $params[':busca_ft'] = $termoFullText;
+                $params[':busca_ft_where'] = $termoFullText;
+                $orderBy = ' ORDER BY relevancia DESC, id DESC';
         } else {
             $conditions[] = 'nome LIKE :busca_nome';
             $params['busca_nome'] = '%' . $busca . '%';
         }
     }
 
+    $sql = $select . ' FROM tb_cliente';
+
     if (!empty($conditions)) {
         $sql .= ' WHERE ' . implode(' AND ', $conditions);
     }
 
-    $sql .= ' ORDER BY id DESC';
+    $sql .= $orderBy;
 
     $stmt = $this->conn->prepare($sql);
     $stmt->execute($params);

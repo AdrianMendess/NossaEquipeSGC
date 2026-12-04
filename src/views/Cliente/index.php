@@ -1,5 +1,6 @@
 <?php
 
+use Src\App\Utils\Url;
 /**
  * @var array  $itens
  * @var string $urlCriar
@@ -81,10 +82,16 @@ $statusAtual = $status ?? '';
                         <th class="px-5 py-3 text-right font-semibold text-slate-700">Ações</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200">
+                <tbody id="clienteTableBody" class="divide-y divide-slate-200">
                     <?php foreach ($itens as $item) : ?>
                         <?php $tipoChave = $item->getTipo() ?? ''; ?>
-                        <tr>
+                        <tr
+                            data-nome="<?= htmlspecialchars(mb_strtolower($item->getNome()), ENT_QUOTES, 'UTF-8') ?>"
+                            data-documento="<?= htmlspecialchars((string) $item->getCpfCnpj(), ENT_QUOTES, 'UTF-8') ?>"
+                            data-tipo="<?= htmlspecialchars($tipoChave, ENT_QUOTES, 'UTF-8') ?>"
+                            data-status="<?= $item->getStatus() ? '1' : '0' ?>"
+                            >
+
                             <td class="px-5 py-3 font-medium text-slate-900"><?= htmlspecialchars($item->getNome()) ?></td>
                             <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars($tiposMap[$tipoChave] ?? ($tipoChave !== '' ? $tipoChave : '—')) ?></td>
                             <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars(formatarDocumento($item->getCpfCnpj())) ?></td>
@@ -118,3 +125,4 @@ $statusAtual = $status ?? '';
         </div>
     <?php endif; ?>
 </div>
+<script type="module" src="<?= Url::path('/js/cliente/index.js') ?>"></script>

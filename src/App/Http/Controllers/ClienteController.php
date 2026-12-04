@@ -41,6 +41,7 @@ class ClienteController extends SharedController
             'urlCriar'   => Url::path('/cliente/criar'),
             'editarUrl'  => Url::path('/cliente/editar'),
             'deletarUrl' => Url::path('/cliente/deletar'),
+            'jsUrl'      => Url::path('/js/cliente/index.js'),
         ]);
 
         return self::getPage('CLIENTE - LISTAGEM', $content, [
