@@ -103,20 +103,17 @@ $statusAtual = $status ?? '';
                                 </span>
                             </td>
                             <td class="px-5 py-3 text-right">
-                                <div class="flex items-center justify-end gap-2">
-                                    <a href="<?= $editarUrl . '?id=' . $item->getId() ?>"
-                                        class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                                        <i class="fa-solid fa-pen"></i> Editar
-                                    </a>
-                                    <button type="button"
-                                        class="js-btn-excluir inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
-                                        data-id="<?= htmlspecialchars($item->getId()) ?>"
-                                        data-nome="<?= htmlspecialchars($item->getNome()) ?>"
-                                        data-url="<?= $deletarUrl ?>"
-                                        data-campo="id">
-                                        <i class="fa-solid fa-trash"></i> Excluir
-                                    </button>
-                                </div>
+                                <div class="inline-flex items-center gap-2">
+    <a href="<?= Url::path('/cliente/detalhes?id=' . $item->getId()) ?>" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50" title="Ver detalhes">
+        <i class="fa-solid fa-eye"></i>
+    </a>
+    <a href="<?= $editarUrl . '?id=' . $item->getId() ?>" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50" title="Editar cliente">
+        <i class="fa-solid fa-pen-to-square"></i>
+    </a>
+    <button type="button" class="js-btn-excluir inline-flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 text-white hover:bg-rose-700" title="Deletar cliente" data-id="<?= htmlspecialchars($item->getId()) ?>" data-nome="<?= htmlspecialchars($item->getNome()) ?>" data-url="<?= $deletarUrl ?>" data-campo="id">
+        <i class="fa-solid fa-trash"></i>
+    </button>
+</div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

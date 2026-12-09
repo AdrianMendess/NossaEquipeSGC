@@ -149,4 +149,36 @@ class ClienteController extends SharedController
             Url::redirect('/cliente');
         }
     }
+
+    public function detalhes(): string
+    {
+        try {
+            $id = (string) filter_input(INPUT_GET, 'id');
+            if ($id === '') {
+                throw new ClienteException('ID do cliente não informado.');
+            }
+
+            $cliente = $this->clienteService->getById($id);
+
+            $content = View::render('Cliente/detalhes', [
+                'cliente'   => $cliente,
+                'voltarUrl' => Url::path('/cliente'),
+                'editarUrl' => Url::path('/cliente/editar?id=' . $cliente->getId()),
+            ]);
+
+            return self::getPage('CLIENTE - DETALHES', $content, [
+                'showSidebar' => true,
+                'bodyClass'   => 'cliente-page',
+                'activePage'  => 'cliente',
+            ]);
+        } catch (ClienteException $e) {
+            Toast::error($e->getMessage());
+            Logger::error($e->getMessage());
+            Url::redirect('/cliente');
+        } catch (\Throwable $e) {
+            Toast::error('Erro ao carregar detalhes do cliente.');
+            Logger::error($e->getMessage());
+            Url::redirect('/cliente');
+        }
+    }
 }
