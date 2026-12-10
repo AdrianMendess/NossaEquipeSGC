@@ -15,7 +15,13 @@ $tiposMap = [
     'pessoa_juridica' => 'Pessoa Jurídica',
 ];
 $statusAtual = $status ?? '';
+
+$totalClientes  = count($itens);
+$ativos         = count(array_filter($itens, fn($c) => (bool) $c->getStatus()));
+$inativos       = $totalClientes - $ativos;
+$pessoaJuridica = count(array_filter($itens, fn($c) => $c->getTipo() === 'pessoa_juridica'));
 ?>
+
 
 <div class="space-y-6">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -24,11 +30,12 @@ $statusAtual = $status ?? '';
             <p class="mt-1 text-sm text-slate-600">Gerencie os registros de cliente</p>
         </div>
         <a href="<?= $urlCriar ?>"
-            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
-            <i class="fa-solid fa-plus"></i>
+        class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+        <i class="fa-solid fa-plus"></i>
             Novo Registro
         </a>
     </div>
+    <?php require __DIR__ . '/resumo.php'; ?>
     <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
         <div>
     <label for="busca" class="block text-sm font-medium text-slate-700 mb-1">Buscar</label>
