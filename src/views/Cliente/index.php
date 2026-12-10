@@ -60,6 +60,13 @@ $statusAtual = $status ?? '';
                 <option value="0" <?= $statusAtual === '0' ? 'selected' : '' ?>>Inativo</option>
             </select>
         </div>
+        <?php if (!empty($busca) || $tipoAtual !== '' || $statusAtual !== '') : ?>
+            <a href="<?= $urlIndex ?>"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+                Limpar filtros
+            </a>
+        <?php endif; ?>
     </form>
     <?php if (empty($itens)) : ?>
         <div class="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
