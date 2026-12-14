@@ -79,9 +79,9 @@ class EquipeService implements IEquipeService
         return Transaction::run(fn () => $this->repository->delete($id));
     }
 
-    public function getAll(?string $busca = null, string $ordem = 'ASC'): array
+    public function getAll(?string $busca = null, string $ordem = 'ASC', ?string $status = null): array
     {
-        return $this->repository->getAll($busca, $ordem);
+        return $this->repository->getAll($busca, $ordem, $status);
     }
 
     public function getById(string $id): Equipe

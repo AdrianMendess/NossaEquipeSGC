@@ -25,14 +25,16 @@ class EquipeController extends SharedController
     {
         try {
             $busca = trim((string) filter_input(INPUT_GET, 'busca'));
+            $status = (string) filter_input(INPUT_GET, 'status');
             $ordemInput = filter_input(INPUT_GET, 'ordem');
             $ordem = $ordemInput ? strtoupper((string) $ordemInput) : 'DESC';
             $ordem = in_array($ordem, ['ASC', 'DESC'], true) ? $ordem : 'DESC';
 
-            $itens = $this->equipeService->getAll($busca, $ordem);
+            $itens = $this->equipeService->getAll($busca, $ordem, $status);
             $content = View::render('Equipe/index', [
                 'itens'      => $itens,
                 'busca'      => $busca,
+                'status'     => $status,
                 'ordem'      => $ordem,
                 'urlIndex'   => Url::path('/equipe'),
                 'voltarUrl'  => Url::path('/home'),

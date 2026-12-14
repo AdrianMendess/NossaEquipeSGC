@@ -59,12 +59,18 @@ class EquipeRepository implements IEquipeRepository
         return $equipe;
     }
 
-public function getAll(?string $busca = null, string $ordem = 'DESC'): array
+public function getAll(?string $busca = null, string $ordem = 'DESC', ?string $status = null): array
 {
     $dir = strtoupper($ordem) === 'ASC' ? 'ASC' : 'DESC';
-    
+
     $sql = 'SELECT id, foto, nome, cargo, status, version FROM tb_equipe';
+    $conditions = [];
     $params = [];
+
+    if ($status === '0' || $status === '1') {
+        $conditions[] = 'status = :status';
+        $params[':status'] = (int) $status;
+    }
 
     if ($busca !== null && trim($busca) !== '') {
         $termo = trim($busca);
@@ -91,7 +97,7 @@ public function getAll(?string $busca = null, string $ordem = 'DESC'): array
         }
 
         // Monta o SQL dinâmico
-        $sql .= ' WHERE (nome LIKE :buscaNome OR cargo LIKE :buscaCargo';
+        $buscaSql = '(nome LIKE :buscaNome OR cargo LIKE :buscaCargo';
         $params[':buscaNome']  = '%' . $termo . '%';
         $params[':buscaCargo'] = '%' . $termo . '%';
 
@@ -103,10 +109,15 @@ public function getAll(?string $busca = null, string $ordem = 'DESC'): array
                 $inClause[] = $paramName;
                 $params[$paramName] = $slug;
             }
-            $sql .= ' OR cargo IN (' . implode(',', $inClause) . ')';
+            $buscaSql .= ' OR cargo IN (' . implode(',', $inClause) . ')';
         }
 
-        $sql .= ')';
+        $buscaSql .= ')';
+        $conditions[] = $buscaSql;
+    }
+
+    if (!empty($conditions)) {
+        $sql .= ' WHERE ' . implode(' AND ', $conditions);
     }
 
     $sql .= " ORDER BY created_at {$dir}";

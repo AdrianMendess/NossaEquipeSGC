@@ -8,6 +8,7 @@
  * @var string $urlIndex
  * @var string $ordem
  * @var string $busca
+ * @var string $status
  */
 
 use Src\App\Utils\Url;
@@ -21,24 +22,26 @@ $cargosMap = [
 ];
 
 $busca = $busca ?? '';
+$statusAtual = $status ?? '';
 $ordem = $ordem ?? 'DESC';
 $urlIndex = $urlIndex ?? Url::path('/equipe');
 $proximaOrdem = ($ordem === 'ASC') ? 'DESC' : 'ASC';
-$textoOrdem = ($ordem === 'ASC') ? 'Ordem ↑' : 'Ordem ↓';
+$iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wide-short';
 ?>
 
 <div class="space-y-6">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Equipe</h1>
+            <h1 class="text-3xl font-semibold tracking-tight text-slate-900"> Nossa Equipe</h1>
             <p class="mt-1 text-sm text-slate-600">Gerencie os integrantes da equipe</p>
         </div>
         <div class="flex items-center gap-3">
-            <!-- Botão de Alternar Ordem (preserva a busca caso exista) -->
-            <a href="<?= $urlIndex ?>?ordem=<?= $proximaOrdem ?><?= !empty($busca) ? '&busca=' . urlencode($busca) : '' ?>"
+            <!-- Botão de Alternar Ordem (preserva a busca e o status caso existam) -->
+            <a href="<?= $urlIndex ?>?ordem=<?= $proximaOrdem ?><?= !empty($busca) ? '&busca=' . urlencode($busca) : '' ?><?= $statusAtual !== '' ? '&status=' . urlencode($statusAtual) : '' ?>"
                 class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
                 title="Clique para alternar para <?= $proximaOrdem === 'ASC' ? 'ASC' : 'DESC' ?>">
-                <span><?= $textoOrdem ?></span>
+                <span>Ordem</span>
+                <i class="fa-solid <?= $iconeOrdem ?>"></i>
             </a>
 
             <a href="<?= $urlCriar ?>"
@@ -49,30 +52,44 @@ $textoOrdem = ($ordem === 'ASC') ? 'Ordem ↑' : 'Ordem ↓';
         </div>
     </div>
 
-    <!-- Formulário de Busca -->
-    <form method="GET" action="<?= $urlIndex ?>" class="flex items-center gap-2 max-w-md">
+    <!-- Formulário de Busca e Filtro -->
+    <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
         <input type="hidden" name="ordem" value="<?= htmlspecialchars($ordem) ?>">
 
-        <div class="relative w-full">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="fa-solid fa-magnifying-glass"></i>
+        <div class="flex items-center gap-2 w-full max-w-md">
+            <div class="relative w-full">
+                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <input
+                    type="text"
+                    name="busca"
+                    value="<?= htmlspecialchars($busca) ?>"
+                    placeholder="Buscar por nome ou cargo..."
+                    class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none" />
             </div>
 
-            <input
-                type="text"
-                name="busca"
-                value="<?= htmlspecialchars($busca) ?>"
-                placeholder="Buscar por nome ou cargo..."
-                class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none" />
+            <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
+                Buscar
+            </button>
         </div>
 
-        <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
-            Buscar
-        </button>
+        <div class="flex items-center gap-2">
+            <label for="filterStatus" class="text-sm font-medium text-slate-700">Status</label>
+            <select id="filterStatus" name="status" onchange="this.form.submit()"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
+                <option value="" <?= $statusAtual === '' ? 'selected' : '' ?>>Todos os status</option>
+                <option value="1" <?= $statusAtual === '1' ? 'selected' : '' ?>>Publicado</option>
+                <option value="0" <?= $statusAtual === '0' ? 'selected' : '' ?>>Não publicado</option>
+            </select>
+        </div>
 
-        <?php if (!empty($busca)): ?>
-            <a href="<?= $urlIndex ?>?ordem=<?= $ordem ?>" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
-                Limpar
+        <?php if (!empty($busca) || $statusAtual !== ''): ?>
+            <a href="<?= $urlIndex ?>?ordem=<?= $ordem ?>"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+                Limpar filtros
             </a>
         <?php endif; ?>
     </form>
@@ -83,10 +100,10 @@ $textoOrdem = ($ordem === 'ASC') ? 'Ordem ↑' : 'Ordem ↓';
                 <i class="fa-solid fa-users"></i>
             </div>
             <p class="mt-3 text-sm font-semibold text-slate-900">
-                <?= !empty($busca) ? 'Nenhum integrante encontrado.' : 'Nenhum integrante cadastrado.' ?>
+                <?= (!empty($busca) || $statusAtual !== '') ? 'Nenhum integrante encontrado.' : 'Nenhum integrante cadastrado.' ?>
             </p>
             <p class="mt-1 text-sm text-slate-600">
-                <?= !empty($busca) ? 'Tente buscar por outros termos.' : 'Clique em "Novo Integrante" para começar.' ?>
+                <?= (!empty($busca) || $statusAtual !== '') ? 'Tente buscar por outros termos.' : 'Clique em "Novo Integrante" para começar.' ?>
             </p>
         </div>
     <?php else : ?>
