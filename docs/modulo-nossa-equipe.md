@@ -46,6 +46,7 @@ EquipeRepository          → executa SQL via PDO na tabela tb_equipe
 | **Model** | `src/App/Models/Equipe.php` | Entidade `Equipe` (gera UUID v7 quando `id` é nulo) |
 | **Exceções** | `src/App/Http/Exceptions/Equipe/EquipeException.php` | Erros de domínio (não encontrado, conflito de edição, etc.) |
 | **Views** | `src/views/Equipe/` (`index.php`, `criar.php`, `editar.php`, `visualizar.php`) | Telas HTML do módulo |
+| **JS da Listagem** | `public/js/equipe/index.js` | Filtro instantâneo por nome, cargo e status |
 | **Banco de Dados** | `src/database/base.sql` | Definição da tabela `tb_equipe` |
 | **Uploads** | `public/uploads/equipe/` | Pasta onde as fotos enviadas são salvas |
 
@@ -72,7 +73,7 @@ Todas as rotas ficam em `src/routes/modulos/equipe.php` e usam `AuthMiddleware`:
 
 ### 1. Listagem, Busca, Filtro por Status e Ordenação (`GET /equipe`)
 - `EquipeController::index()` lê `busca`, `status` (`''`, `'1'` = Publicado, `'0'` = Não publicado) e `ordem` (`ASC` ou `DESC`, padrão `DESC`).
-- Na tela (`src/views/Equipe/index.php`), o select de `status` envia o formulário via `GET` automaticamente, o botão de ordenação usa os ícones `fa-arrow-up-short-wide` / `fa-arrow-down-wide-short` preservando `busca` e `status`, e **Limpar filtros** limpa `busca` e `status`.
+- Na tela (`src/views/Equipe/index.php` + `public/js/equipe/index.js`), a busca em `#busca` filtra instantaneamente por nome ou cargo (e submete via `GET` ao pressionar Enter), o select de `status` envia o formulário via `GET` automaticamente, o botão de ordenação usa os ícones `fa-arrow-up-short-wide` / `fa-arrow-down-wide-short` preservando `busca` e `status`, e **Limpar filtros** limpa `busca` e `status`.
 - `EquipeRepository::getAll()` filtra por `status` (quando `'0'` ou `'1'`), aplica a busca (quando preenchida) e ordena por `created_at`.
 - Quando há termo em `busca`, o repositório pesquisa em `nome` e `cargo` via `LIKE` e também aplica um **mapeamento inverso** de termos amigáveis para os slugs salvos no banco:
   - `dev_frontend` (ex.: *"front-end"*, *"frontend"*)

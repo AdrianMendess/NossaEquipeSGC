@@ -56,23 +56,16 @@ $iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wid
     <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
         <input type="hidden" name="ordem" value="<?= htmlspecialchars($ordem) ?>">
 
-        <div class="flex items-center gap-2 w-full max-w-md">
-            <div class="relative w-full">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </div>
-
-                <input
-                    type="text"
-                    name="busca"
-                    value="<?= htmlspecialchars($busca) ?>"
-                    placeholder="Buscar por nome ou cargo..."
-                    class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none" />
-            </div>
-
-            <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
-                Buscar
-            </button>
+        <div>
+            <label for="busca" class="block text-sm font-medium text-slate-700 mb-1">Buscar</label>
+            <input
+                type="text"
+                id="busca"
+                name="busca"
+                value="<?= htmlspecialchars($busca ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                placeholder="Nome ou cargo..."
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500"
+            >
         </div>
 
         <div class="flex items-center gap-2">
@@ -118,9 +111,14 @@ $iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wid
                         <th class="px-5 py-3 text-right font-semibold text-slate-700">Ações</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200">
+                <tbody id="equipeTableBody" class="divide-y divide-slate-200">
                     <?php foreach ($itens as $item) : ?>
-                        <tr>
+                        <?php $cargoTexto = $cargosMap[$item->getCargo()] ?? $item->getCargo() ?? ''; ?>
+                        <tr
+                            data-nome="<?= htmlspecialchars(mb_strtolower($item->getNome()), ENT_QUOTES, 'UTF-8') ?>"
+                            data-cargo="<?= htmlspecialchars(mb_strtolower(trim($cargoTexto . ' ' . ($item->getCargo() ?? ''))), ENT_QUOTES, 'UTF-8') ?>"
+                            data-status="<?= $item->getStatus() ? '1' : '0' ?>"
+                        >
                             <td class="px-5 py-3">
                                 <?php if ($item->getFoto()) : ?>
                                     <img src="<?= Url::path('/' . htmlspecialchars($item->getFoto())) ?>" alt="<?= htmlspecialchars($item->getNome()) ?>" class="h-10 w-10 rounded-full object-cover border border-slate-200">
@@ -165,3 +163,4 @@ $iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wid
         </div>
     <?php endif; ?>
 </div>
+<script type="module" src="<?= Url::path('/js/equipe/index.js') ?>"></script>
