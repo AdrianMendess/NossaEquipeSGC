@@ -43,9 +43,17 @@ $updatedAt = $item->getUpdatedAt() ? date('d/m/Y \à\s H:i', strtotime($item->ge
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
         <div class="flex items-center gap-5 border-b border-slate-100 pb-6">
             <?php if ($item->getFoto()) : ?>
-                <img src="<?= Url::path('/' . htmlspecialchars($item->getFoto())) ?>"
-                    alt="<?= htmlspecialchars($item->getNome()) ?>"
-                    class="h-20 w-20 rounded-full object-cover border border-slate-200 shadow-sm">
+                <?php $fotoUrl = Url::path('/' . htmlspecialchars($item->getFoto())); ?>
+                <button type="button"
+                    class="js-btn-foto rounded-full focus:outline-none"
+                    style="cursor: pointer;"
+                    data-foto="<?= $fotoUrl ?>"
+                    data-nome="<?= htmlspecialchars($item->getNome()) ?>"
+                    title="Visualizar foto">
+                    <img src="<?= $fotoUrl ?>"
+                        alt="<?= htmlspecialchars($item->getNome()) ?>"
+                        class="h-20 w-20 rounded-full object-cover border border-slate-200 shadow-sm">
+                </button>
             <?php else : ?>
                 <div class="h-20 w-20 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200">
                     <i class="fa-solid fa-user text-3xl"></i>

@@ -56,22 +56,22 @@ $iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wid
     <form method="GET" action="<?= $urlIndex ?>" class="flex flex-wrap items-center gap-3">
         <input type="hidden" name="ordem" value="<?= htmlspecialchars($ordem) ?>">
 
-        <div>
-            <label for="busca" class="block text-sm font-medium text-slate-700 mb-1">Buscar</label>
+        <div class="flex items-center gap-2">
+            <label for="busca" class="text-sm font-medium text-slate-700">Buscar</label>
             <input
                 type="text"
                 id="busca"
                 name="busca"
                 value="<?= htmlspecialchars($busca ?? '', ENT_QUOTES, 'UTF-8') ?>"
                 placeholder="Nome ou cargo..."
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500"
+                class="h-9 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
             >
         </div>
 
         <div class="flex items-center gap-2">
             <label for="filterStatus" class="text-sm font-medium text-slate-700">Status</label>
             <select id="filterStatus" name="status" onchange="this.form.submit()"
-                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
+                class="h-9 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 focus:border-slate-900 focus:outline-none">
                 <option value="" <?= $statusAtual === '' ? 'selected' : '' ?>>Todos os status</option>
                 <option value="1" <?= $statusAtual === '1' ? 'selected' : '' ?>>Publicado</option>
                 <option value="0" <?= $statusAtual === '0' ? 'selected' : '' ?>>Não publicado</option>
@@ -121,7 +121,15 @@ $iconeOrdem = ($ordem === 'ASC') ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wid
                         >
                             <td class="px-5 py-3">
                                 <?php if ($item->getFoto()) : ?>
-                                    <img src="<?= Url::path('/' . htmlspecialchars($item->getFoto())) ?>" alt="<?= htmlspecialchars($item->getNome()) ?>" class="h-10 w-10 rounded-full object-cover border border-slate-200">
+                                    <?php $fotoUrl = Url::path('/' . htmlspecialchars($item->getFoto())); ?>
+                                    <button type="button"
+                                        class="js-btn-foto rounded-full focus:outline-none"
+                                        style="cursor: pointer;"
+                                        data-foto="<?= $fotoUrl ?>"
+                                        data-nome="<?= htmlspecialchars($item->getNome()) ?>"
+                                        title="Visualizar foto">
+                                        <img src="<?= $fotoUrl ?>" alt="<?= htmlspecialchars($item->getNome()) ?>" class="h-10 w-10 rounded-full object-cover border border-slate-200">
+                                    </button>
                                 <?php else : ?>
                                     <div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
                                         <i class="fa-solid fa-user"></i>

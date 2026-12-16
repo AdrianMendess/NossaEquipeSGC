@@ -31,8 +31,16 @@ $statusAtual = ($item && $item->getStatus()) ? '1' : '0';
                 <div>
                     <label for="foto" class="block text-sm font-medium text-slate-700">Foto</label>
                     <?php if ($item->getFoto()) : ?>
+                        <?php $fotoUrl = Url::path('/' . htmlspecialchars($item->getFoto())); ?>
                         <div class="my-2 flex items-center gap-3">
-                            <img src="<?= Url::path('/' . htmlspecialchars($item->getFoto())) ?>" alt="Foto atual" class="h-14 w-14 rounded-full object-cover border border-slate-200">
+                            <button type="button"
+                                class="js-btn-foto rounded-full focus:outline-none"
+                                style="cursor: pointer;"
+                                data-foto="<?= $fotoUrl ?>"
+                                data-nome="<?= htmlspecialchars($item->getNome()) ?>"
+                                title="Visualizar foto">
+                                <img src="<?= $fotoUrl ?>" alt="Foto atual" class="h-14 w-14 rounded-full object-cover border border-slate-200">
+                            </button>
                             <span class="text-xs text-slate-500">Deixe em branco para manter a foto atual</span>
                         </div>
                     <?php endif; ?>

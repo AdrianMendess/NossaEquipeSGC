@@ -80,6 +80,21 @@ $isLoginPage = is_string($bodyClass) && str_contains($bodyClass, 'login-page');
         </div>
     </div>
     <script src="js/modal-excluir.js"></script>
+
+    <div id="modalFoto" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4" aria-hidden="true">
+        <div class="modal w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-0 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-200 p-5">
+                <h3 id="modalFotoNome" class="truncate text-base font-semibold text-slate-900"></h3>
+                <button type="button" id="btnFecharFoto" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-center p-5">
+                <img id="modalFotoImg" src="" alt="" class="rounded-xl border border-slate-200" style="max-width: 100%; max-height: 70vh; object-fit: contain;">
+            </div>
+        </div>
+    </div>
+    <script src="js/modal-foto.js"></script>
     <?php if (! $isLoginPage) : ?>
         <script>
             (function () {
