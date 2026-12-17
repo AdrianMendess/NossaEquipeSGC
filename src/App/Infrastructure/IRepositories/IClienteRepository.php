@@ -15,4 +15,5 @@ interface IClienteRepository
     public function getAll(?string $tipo = null, ?string $status = null, ?string $busca = null): array;
     public function getById(string $id): ?Cliente;
     public function count(): int;
+    public function existsByCpfCnpj(string $cpfCnpj, ?string $ignoreId = null): bool;
 }

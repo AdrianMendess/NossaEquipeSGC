@@ -26,6 +26,10 @@ class ClienteService implements IClienteService
 
         $this->validarDocumento($cpfCnpjLimpo, $dto->tipo);
 
+        if ($cpfCnpjLimpo !== null && $this->repository->existsByCpfCnpj($cpfCnpjLimpo)) {
+            throw new ClienteException('Já existe um cliente cadastrado com este CPF/CNPJ.');
+        }
+
         $agora = date('Y-m-d H:i:s');
 
         $novo = Cliente::fromArray([
@@ -53,6 +57,10 @@ class ClienteService implements IClienteService
         $telefoneLimpo = $this->limparDigitos($dto->telefone);
 
         $this->validarDocumento($cpfCnpjLimpo, $dto->tipo);
+
+        if ($cpfCnpjLimpo !== null && $this->repository->existsByCpfCnpj($cpfCnpjLimpo, $dto->id)) {
+            throw new ClienteException('Já existe outro cliente cadastrado com este CPF/CNPJ.');
+        }
 
         $atualizado = Cliente::fromArray([
             'id'         => $dto->id,

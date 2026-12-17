@@ -183,4 +183,24 @@ class ClienteRepository implements IClienteRepository
         $stmt = $this->conn->query('SELECT COUNT(*) FROM tb_cliente');
         return (int) $stmt->fetchColumn();
     }
+
+    public function existsByCpfCnpj(string $cpfCnpj, ?string $ignoreId = null): bool
+    {
+        $sql = 'SELECT COUNT(*) FROM tb_cliente WHERE cpf_cnpj = :cpf_cnpj';
+
+        if ($ignoreId !== null) {
+            $sql .= ' AND id != :ignore_id';
+        }
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindValue(':cpf_cnpj', $cpfCnpj, PDO::PARAM_STR);
+
+        if ($ignoreId !== null) {
+            $stmt->bindValue(':ignore_id', $ignoreId, PDO::PARAM_STR);
+        }
+
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn() > 0;
+    }
 }
