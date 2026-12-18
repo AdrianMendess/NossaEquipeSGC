@@ -34,3 +34,16 @@ document.addEventListener('DOMContentLoaded', () => {
     filterTipo?.addEventListener('change', filtrar);
     filterStatus?.addEventListener('change', filtrar);
 });
+
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-copy-doc');
+    if (!btn) return;
+
+    navigator.clipboard.writeText(btn.dataset.doc).then(() => {
+        const icon = btn.querySelector('i');
+        icon.className = 'fa-solid fa-check text-xs text-emerald-600';
+        setTimeout(() => {
+            icon.className = 'fa-regular fa-copy text-xs';
+        }, 1500);
+    });
+});

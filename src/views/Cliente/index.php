@@ -2,12 +2,12 @@
 
 use Src\App\Utils\Url;
 /**
- * @var array  $itens
- * @var string $urlCriar
- * @var string $editarUrl
- * @var string $deletarUrl
- * @var string $urlIndex
- * @var string $tipo
+* @var array  $itens
+* @var string $urlCriar
+* @var string $editarUrl
+* @var string $deletarUrl
+* @var string $urlIndex
+* @var string $tipo
  */
 $tipoAtual = $tipo ?? '';
 $tiposMap = [
@@ -108,8 +108,35 @@ $pessoaJuridica = count(array_filter($itens, fn($c) => $c->getTipo() === 'pessoa
 
                             <td class="px-5 py-3 font-medium text-slate-900"><?= htmlspecialchars($item->getNome()) ?></td>
                             <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars($tiposMap[$tipoChave] ?? ($tipoChave !== '' ? $tipoChave : '—')) ?></td>
-                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars(formatarDocumento($item->getCpfCnpj())) ?></td>
-                            <td class="px-5 py-3 text-slate-600"><?= htmlspecialchars(formatarTelefone($item->getTelefone())) ?></td>
+                            <td class="px-5 py-3 text-slate-600">
+                                <?php $doc = (string) $item->getCpfCnpj(); ?>
+                                <?php if ($doc !== '') : ?>
+                                    <div class="inline-flex items-center gap-2">
+                                        <span><?= htmlspecialchars(formatarDocumento($doc)) ?></span>
+                                        <button type="button"
+                                            class="js-copy-doc text-slate-400 hover:text-slate-700 transition-colors"
+                                            data-doc="<?= htmlspecialchars($doc, ENT_QUOTES, 'UTF-8') ?>"
+                                            title="Copiar CPF/CNPJ">
+                                            <i class="fa-regular fa-copy text-xs"></i>
+                                        </button>
+                                    </div>
+                                <?php else : ?>
+                                    —
+                                <?php endif; ?>
+                            </td>
+                            <td class="px-5 py-3 text-slate-600">
+                                <?php $tel = (string) $item->getTelefone(); ?>
+                                <?php if ($tel !== '') : ?>
+                                    <a href="https://wa.me/55<?= htmlspecialchars($tel, ENT_QUOTES, 'UTF-8') ?>"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="text-slate-600 hover:text-emerald-600 hover:underline transition-colors"
+                                        title="Abrir no WhatsApp">
+                                        <?= htmlspecialchars(formatarTelefone($tel)) ?>
+                                    </a>
+                                <?php else : ?>
+                                    —
+                                <?php endif; ?>
+                            </td>
                             <td class="px-5 py-3">
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
                                 <?= $item->getStatus() ? 'bg-green-100 text-green-700' : 'bg-rose-100 text-rose-700' ?>">
